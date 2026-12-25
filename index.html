@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>دليل الأمان الرقمي للطلاب</title>
+
+<!-- ====== PWA ====== -->
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#1B3A5C">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="أمان رقمي">
+<link rel="apple-touch-icon" href="icon-192.png">
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#F5F7FA; --card:#ffffff; --text:#1B3A5C; --muted:#5b6b7d;
+  --line:#e2e8f0; --accent:#1B3A5C; --green:#2E7D32; --red:#C62828;
+  --yellow:#F9A825; --radius:16px; --shadow:0 2px 14px rgba(15,23,42,.07);
+}
+html[data-theme="dark"]{
+  --bg:#0f172a; --card:#1e293b; --text:#e2e8f0; --muted:#94a3b8;
+  --line:#334155; --accent:#93c5fd; --green:#4ade80; --red:#f87171;
+  --yellow:#fbbf24; --shadow:0 2px 14px rgba(0,0,0,.45);
+}
+body{font-family:'Cairo','Tajawal',system-ui,-apple-system,'Segoe UI',sans-serif;
+  background:var(--bg); color:var(--text); line-height:1.9;
+  transition:background .25s,color .25s;}
+
+#readProgress{position:fixed;top:0;right:0;height:4px;width:0;
+  background:linear-gradient(90deg,var(--green),var(--yellow));z-index:100;transition:width .1s;}
+
+.topbar{position:sticky;top:0;z-index:60;height:64px;display:flex;align-items:center;gap:12px;
+  padding:0 16px;background:var(--card);border-bottom:1px solid var(--line);box-shadow:var(--shadow);}
+.topbar h1{font-size:1.05rem;font-weight:800;white-space:nowrap}
+.topbar .tools{margin-inline-start:auto;display:flex;gap:8px;align-items:center}
+#search{width:180px;padding:8px 12px;border-radius:10px;border:1px solid var(--line);
+  background:var(--bg);color:var(--text);font-family:inherit;font-size:.9rem;}
+#search:focus{outline:2px solid var(--accent);outline-offset:1px}
+.icon-btn{width:40px;height:40px;border-radius:10px;border:1px solid var(--line);
+  background:var(--bg);color:var(--text);cursor:pointer;font-size:1.1rem;
+  display:grid;place-items:center;transition:.2s;}
+.icon-btn:hover{background:var(--line)}
+#menuBtn{display:none}
+
+.layout{display:flex;max-width:1400px;margin:0 auto;align-items:flex-start}
+.sidebar{position:sticky;top:64px;flex:0 0 280px;width:280px;
+  height:calc(100vh - 64px);overflow-y:auto;padding:16px;border-left:1px solid var(--line);}
+.nav-item{display:block;width:100%;text-align:right;padding:11px 14px;
+  margin-bottom:6px;border-radius:12px;border:1px solid transparent;
+  background:transparent;color:var(--text);font-family:inherit;font-size:.92rem;
+  cursor:pointer;transition:.18s;}
+.nav-item:hover{background:var(--line)}
+.nav-item.active{background:var(--accent);color:#fff;font-weight:700;box-shadow:var(--shadow);}
+html[data-theme="dark"] .nav-item.active{color:#0f172a}
+.side-note{margin-top:16px;padding:14px;border-radius:12px;background:var(--bg);
+  border:1px dashed var(--line);font-size:.82rem;color:var(--muted);line-height:1.7;}
+
+main{flex:1;min-width:0;padding:24px 28px 80px}
+.page{display:none;animation:fade .3s ease}
+.page.active{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+.page-title{font-size:1.7rem;font-weight:800;margin-bottom:6px;display:flex;align-items:center;gap:10px;}
+.page-sub{color:var(--muted);font-size:.95rem;margin-bottom:22px}
+
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:20px 22px;margin-bottom:18px;box-shadow:var(--shadow);}
+.card h3{font-size:1.1rem;font-weight:800;margin-bottom:12px;display:flex;align-items:center;gap:8px;}
+.card p{margin-bottom:10px}
+.card ul,.card ol{padding-inline-start:22px;margin-bottom:10px}
+.card li{margin-bottom:7px}
+.card li::marker{color:var(--green);font-weight:700}
+
+.callout{border-radius:var(--radius);padding:16px 20px;margin-bottom:18px;
+  border-inline-start:6px solid var(--green);
+  background:color-mix(in srgb,var(--green) 10%,var(--card));font-weight:600;}
+.callout.warn{border-inline-start-color:var(--yellow);
+  background:color-mix(in srgb,var(--yellow) 14%,var(--card));}
+.callout.danger{border-inline-start-color:var(--red);
+  background:color-mix(in srgb,var(--red) 12%,var(--card));}
+.callout .big{font-size:1.05rem;font-weight:800;display:block;margin-bottom:4px}
+
+table{width:100%;border-collapse:collapse;margin:12px 0;font-size:.92rem}
+th,td{padding:10px 12px;border:1px solid var(--line);text-align:right}
+th{background:var(--bg);font-weight:800}
+td.ok{color:var(--green);font-weight:700}
+td.no{color:var(--red);font-weight:700}
+
+.check{display:flex;align-items:flex-start;gap:10px;padding:11px 12px;
+  border-radius:10px;cursor:pointer;transition:.15s;user-select:none;}
+.check:hover{background:var(--bg)}
+.check input{width:20px;height:20px;margin-top:4px;accent-color:var(--green);cursor:pointer;flex-shrink:0;}
+.check input:checked + span{text-decoration:line-through;color:var(--muted);}
+.check span{font-size:.95rem;line-height:1.7}
+
+.task-progress{height:10px;border-radius:99px;background:var(--line);overflow:hidden;margin:10px 0 6px}
+.task-progress > i{display:block;height:100%;width:0;background:var(--green);transition:width .3s}
+.task-info{font-size:.85rem;color:var(--muted);margin-bottom:14px}
+
+.q{padding:16px 18px;border:1px solid var(--line);border-radius:12px;margin-bottom:14px;background:var(--bg);}
+.q-text{font-weight:700;margin-bottom:10px;font-size:.97rem}
+.opt{display:flex;gap:9px;align-items:center;padding:7px 10px;
+  border-radius:8px;cursor:pointer;transition:.15s;font-size:.93rem;}
+.opt:hover{background:var(--card)}
+.opt input{width:18px;height:18px;accent-color:var(--accent);cursor:pointer;flex-shrink:0}
+.opt.correct{background:color-mix(in srgb,var(--green) 18%,var(--card));font-weight:700}
+.opt.wrong{background:color-mix(in srgb,var(--red) 16%,var(--card));font-weight:700}
+
+.btn{padding:12px 26px;border-radius:12px;border:none;cursor:pointer;
+  background:var(--accent);color:#fff;font-family:inherit;font-weight:700;
+  font-size:.97rem;transition:.2s;}
+html[data-theme="dark"] .btn{color:#0f172a}
+.btn:hover{opacity:.88;transform:translateY(-1px)}
+.btn.ghost{background:transparent;border:1px solid var(--line);color:var(--text)}
+
+#quizResult{margin-top:16px;padding:18px 22px;border-radius:var(--radius);
+  border:2px solid var(--green);background:color-mix(in srgb,var(--green) 10%,var(--card));
+  font-weight:700;display:none;}
+#quizResult .score{font-size:1.5rem;font-weight:800;display:block;margin-bottom:6px}
+
+.badge-item{padding:10px 14px;border-radius:10px;margin-bottom:8px;font-size:.95rem;}
+.badge-item.earned{background:color-mix(in srgb,var(--green) 15%,var(--card));
+  border:1px solid var(--green);font-weight:700;}
+.badge-item.locked{background:var(--bg);border:1px dashed var(--line);color:var(--muted);}
+
+#toast{position:fixed;bottom:90px;right:24px;background:var(--accent);color:#fff;
+  padding:12px 18px;border-radius:12px;font-weight:700;box-shadow:var(--shadow);
+  z-index:200;opacity:0;transition:.3s;pointer-events:none;max-width:80vw;}
+html[data-theme="dark"] #toast{color:#0f172a}
+
+#topBtn{position:fixed;bottom:24px;left:24px;width:48px;height:48px;border-radius:50%;
+  border:none;background:var(--accent);color:#fff;font-size:1.2rem;cursor:pointer;
+  box-shadow:var(--shadow);opacity:0;pointer-events:none;transition:.25s;z-index:50;}
+#topBtn.show{opacity:1;pointer-events:auto}
+html[data-theme="dark"] #topBtn{color:#0f172a}
+
+@media(max-width:900px){
+  #menuBtn{display:grid}
+  .topbar h1{font-size:.92rem}
+  #search{width:110px}
+  .sidebar{position:fixed;top:0;right:0;width:270px;flex:none;height:100vh;
+    z-index:70;background:var(--card);transform:translateX(100%);
+    transition:transform .25s;box-shadow:-4px 0 24px rgba(0,0,0,.18);}
+  .sidebar.open{transform:translateX(0)}
+  main{padding:18px 16px 80px}
+  .page-title{font-size:1.35rem}
+}
+
+@media print{
+  .topbar,.sidebar,#topBtn,#readProgress,#toast{display:none!important}
+  .page{display:block!important;page-break-after:always}
+  body{background:#fff;color:#000}
+  .card{box-shadow:none;break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<div id="readProgress"></div>
+
+<header class="topbar">
+  <button class="icon-btn" id="menuBtn" title="القائمة">☰</button>
+  <h1>🛡️ دليل الأمان الرقمي</h1>
+  <div class="tools">
+    <input id="search" type="search" placeholder="🔍 ابحث...">
+    <button class="icon-btn" id="themeBtn" title="الوضع الليلي">🌙</button>
+  </div>
+</header>
+
+<div class="layout">
+  <aside class="sidebar" id="sidebar">
+    <nav id="nav"></nav>
+    <div class="side-note">
+      📌 <b>نصيحة:</b> ابدأ بالفصل الأول، وبعدين ارجع لقائمة التحقق وقت ما تحتاج.<br><br>
+      🔒 كل تقدّمك بيتحفظ تلقائيًا في المتصفح.
+    </div>
+  </aside>
+
+  <main id="main">
+
+    <section class="page active" id="ch1" data-title="1. البداية">
+      <h2 class="page-title">🛡️ الأمان الرقمي للطلاب</h2>
+      <p class="page-sub">دليلك لحماية حساباتك وصورك وسمعتك على الإنترنت</p>
+
+      <div class="callout">
+        <span class="big">رسالة مهمة</span>
+        الإنترنت زي الشارع — فيه ناس كويسة وناس بتستغل. الوعي هو حمايتك الأولى.
+      </div>
+
+      <div class="card">
+        <h3>🤔 ليه الدليل ده مهم ليك؟</h3>
+        <ul>
+          <li>حسابك على إنستجرام أو واتساب أو الألعاب = بياناتك وصورك وسمعتك.</li>
+          <li>اختراق واحد ممكن يسبب لك مشاكل كبيرة.</li>
+          <li>الخبر الحلو: الحماية مش صعبة — شوية عادات بسيطة تكفي.</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3>📖 إزاي تستخدم الدليل؟</h3>
+        <ul>
+          <li>اقرأ الفصول بالترتيب من القائمة الجانبية.</li>
+          <li>رجّع لقائمة التحقق (الفصل 9) وقت ما تحتاج.</li>
+          <li>في الآخر جرّب اختبار الوعي (الفصل 10).</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3>⚡ المعادلة الذهبية</h3>
+        <p style="font-size:1.15rem;font-weight:800;text-align:center;padding:10px 0">
+          الحماية = وعي + أدوات + عادات كل يوم
+        </p>
+      </div>
+    </section>
+
+    <section class="page" id="ch2" data-title="2. كلمات المرور">
+      <h2 class="page-title">🔐 كلمات المرور</h2>
+      <p class="page-sub">كلمة المرور = مفتاح حياتك الرقمية</p>
+
+      <div class="card">
+        <h3>✅ قواعد كلمة المرور القوية</h3>
+        <ul>
+          <li>12 حرفًا على الأقل (الأفضل 16+).</li>
+          <li>فيها حروف كبيرة وصغيرة وأرقام ورموز.</li>
+          <li><b>ممنوع:</b> اسمك، تاريخ ميلادك، اسم ناديك المفضل، <code>123456</code>.</li>
+          <li>لكل حساب كلمة مرور مختلفة.</li>
+        </ul>
+        <table>
+          <tr><th>ضعيفة ❌</th><th>قوية ✅</th></tr>
+          <tr><td class="no">mohamed2010</td><td class="ok">K!t@b-9maz#2026$Q</td></tr>
+          <tr><td class="no">12345678</td><td class="ok">trEe-House-42-Blu3!</td></tr>
+          <tr><td class="no">ahmed123</td><td class="ok">Mango$Sky7-Cloud</td></tr>
+        </table>
+      </div>
+
+      <div class="callout warn">
+        <span class="big">💡 حيلة سهلة</span>
+        استخدم جملة طويلة تتذكرها: <code>قهوتي-الصباحية-مع-شمس-7!</code>
+      </div>
+
+      <div class="card">
+        <h3>🏆 3 قواعد ذهبية</h3>
+        <ol>
+          <li><b>لا تشارك كلمة مرورك</b> مع صديقك — حتى لو "بيننا عهد".</li>
+          <li><b>لكل حساب كلمة مرور مختلفة</b> — لو واحد اتسرق، الباقي يفضل آمن.</li>
+          <li><b>استخدم مدير كلمات مرور</b> (Bitwarden مجاني) — يحفظها بدالك.</li>
+        </ol>
+      </div>
+
+      <div class="callout danger">
+        <span class="big">⚠️ انتبه</span>
+        لو صاحبك طلب كلمة مرورك "ليفتح لك حساب" — ده خطر. اعملها بنفسك.
+      </div>
+    </section>
+
+    <section class="page" id="ch3" data-title="3. المصادقة الثنائية">
+      <h2 class="page-title">🔑 المصادقة الثنائية (2FA)</h2>
+      <p class="page-sub">طبقة الحماية الثانية</p>
+
+      <div class="card">
+        <h3>🤔 إيه هي؟ وليه مهمة؟</h3>
+        <p>بعد كلمة المرور، الحساب يطلب رمزًا إضافيًا من تطبيق على موبايلك.</p>
+        <p><b>ليه مهمة؟</b> لو حد عرف كلمة مرورك، <b>مش هيدخل</b> من غير الرمز.</p>
+      </div>
+
+      <div class="card">
+        <h3>📲 ترتيب الأمان من الأقوى للأضعف</h3>
+        <table>
+          <tr><th>الطريقة</th><th>القوة</th></tr>
+          <tr><td>مفتاح أمان مادي (YubiKey)</td><td class="ok">⭐⭐⭐ الأقوى</td></tr>
+          <tr><td>تطبيق مصادقة (Google Authenticator)</td><td class="ok">⭐⭐ قوي</td></tr>
+          <tr><td>رسالة نصية SMS</td><td class="no">⭐ الأضعف</td></tr>
+        </table>
+      </div>
+
+      <div class="card">
+        <h3>⚙️ خطوات التفعيل</h3>
+        <ol>
+          <li>ادخل <b>إعدادات الأمان</b> في الحساب.</li>
+          <li>اختَر <b>«المصادقة الثنائية»</b>.</li>
+          <li>امسح رمز QR بتطبيق (Google Authenticator / Microsoft Authenticator).</li>
+          <li>احفظ <b>رموز الاسترداد</b> في مكان آمن (ورقة في البيت).</li>
+        </ol>
+      </div>
+
+      <div class="callout danger">
+        <span class="big">🚫 تحذير مهم</span>
+        رمز OTP لا يُشارك مع أي شخص أبدًا. لو حد طلبه — حتى لو قال "أنا من الدعم" أو "أنا من المدرسة" — ده احتيال.
+      </div>
+    </section>
+
+    <section class="page" id="ch4" data-title="4. التصيد">
+      <h2 class="page-title">🎣 التصيد</h2>
+      <p class="page-sub">الرسائل المزيفة اللي بتسرق بياناتك</p>
+
+      <div class="card">
+        <h3>🔍 6 علامات تكشف التصيد</h3>
+        <ol>
+          <li><b>جائزة مفاجئة:</b> "مبروك، كسبت آيفون!" 🎁</li>
+          <li><b>إلحاح:</b> "حسابك هيقفل خلال 24 ساعة!"</li>
+          <li><b>رابط غريب:</b> مرّر الماوس عليه تشوف العنوان الحقيقي.</li>
+          <li><b>أخطاء لغوية</b> وترجمة ركيكة.</li>
+          <li><b>طلب بيانات:</b> كلمة مرور، رمز OTP، رقم بطاقة.</li>
+          <li><b>مرفقات غريبة</b> من مصدر مجهول.</li>
+        </ol>
+      </div>
+
+      <div class="card">
+        <h3>🎯 أمثلة من حياتك</h3>
+        <table>
+          <tr><th>المثال</th><th>الحقيقة</th><th>التصرف الصح</th></tr>
+          <tr><td>"اربح 10,000 Robux مجانًا"</td><td>سرقة حساب اللعبة</td><td class="ok">لا تضغط</td></tr>
+          <tr><td>"حسابك في إنستجرام سيُحذف"</td><td>تصيد</td><td class="ok">ادخل التطبيق نفسه</td></tr>
+          <tr><td>"أنا من الدعم، ابعت OTP"</td><td>انتحال</td><td class="no">لا تشارك الرمز أبدًا</td></tr>
+        </table>
+      </div>
+
+      <div class="card">
+        <h3>🏆 القواعد الذهبية الخمس</h3>
+        <ol>
+          <li>لا تشارك OTP أبدًا.</li>
+          <li>لا تضغط روابط مشبوهة — ادخل الموقع/التطبيق بنفسك.</li>
+          <li>تحقق من المرسل عبر قناة تانية.</li>
+          <li>أبلغ معلمك/ولي أمرك عن أي رسالة غريبة.</li>
+          <li>عند الشك: <b>توقف ← تحقق ← تصرّف</b>.</li>
+        </ol>
+      </div>
+
+      <div class="callout">
+        <span class="big">🔗 مثال رابط مزيف</span>
+        الظاهر: <code>instagram.com/verify</code> — الحقيقي: <code>instagrarn.com</code> (حرف واحد فقط مختلف!)
+      </div>
+    </section>
+
+    <section class="page" id="ch5" data-title="5. الخصوصية">
+      <h2 class="page-title">👁️ الخصوصية</h2>
+      <p class="page-sub">السوشيال ميديا والألعاب</p>
+
+      <div class="card">
+        <h3>🚫 لا تشارك علنًا</h3>
+        <ul>
+          <li>اسم مدرستك + صورتها + مواعيدك.</li>
+          <li>صورك الشخصية الحساسة أو صورك مع أشخاص آخرين بدون إذنهم.</li>
+          <li>رقم هاتفك وعنوان بيتك.</li>
+          <li>صور التذاكر والفواتير (فيها بيانات).</li>
+          <li><b>موقعك المباشر</b> — لا تنشر صورة وأنت في مكانك فورًا.</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3>⚙️ إعدادات مهمة</h3>
+        <ul>
+          <li>خلّي حسابك <b>خاص</b> (Private).</li>
+          <li>راجع <b>من يرى منشوراتك</b>.</li>
+          <li>راجع <b>أذونات التطبيقات</b>: الآلة الحاسبة مش محتاجة الكاميرا أو الموقع!</li>
+          <li>احذف التطبيقات والألعاب اللي مش بتستخدمها.</li>
+        </ul>
+      </div>
+
+      <div class="callout danger">
+        <span class="big">⚠️ قواعد اللقاء مع الغرباء</span>
+        لا تقابل أي شخص قابلته على الإنترنت بدون علم ولي أمرك وفي مكان عام.<br>
+        لا ترسل صورًا خاصة لأي شخص — مهما كانت العلاقة.<br>
+        أي شخص يطلب صورًا أو معلومات خاصة = <b>أبلغ فورًا</b>.
+      </div>
+    </section>
+
+    <section class="page" id="ch6" data-title="6. التنمر والابتزاز">
+      <h2 class="page-title">🚨 التنمر الإلكتروني والابتزاز</h2>
+      <p class="page-sub">إيه تعمل لو حصل معاك أو شفته؟</p>
+
+      <div class="card">
+        <h3>😔 لو أنت متنمر عليك</h3>
+        <ol>
+          <li><b>لا تردّ</b> ولا تدخل في جدال.</li>
+          <li><b>احفظ الأدلة:</b> لقطات شاشة، أسماء الحسابات.</li>
+          <li><b>أبلغ شخصًا كبيرًا</b> (أب/أم/معلم/مرشد) — مش هتتهام.</li>
+          <li><b>استخدم أدوات الإبلاغ</b> في التطبيق (حظر + إبلاغ).</li>
+          <li>لو التهديدات أو صور خاصة: <b>بلغ الشرطة/الإدارة</b> — ده جريمة.</li>
+        </ol>
+      </div>
+
+      <div class="card">
+        <h3>🤝 لو أنت شايف غيرك متنمر عليه</h3>
+        <ul>
+          <li>لا تضحك ولا تنشر ولا تشارك.</li>
+          <li>بلّغ وساعد. أنت أقوى مما تظن.</li>
+          <li>ابعت رسالة خاصة للشخص وقلّه "أنا معاك".</li>
+        </ul>
+      </div>
+
+      <div class="callout danger">
+        <span class="big">🚨 الابتزاز (Sextortion)</span>
+        لو حد هددك بنشر صورك لو مادفعتش:<br>
+        ① <b>لا تدفع</b> — الدفع ما بيوقفش الابتزاز.<br>
+        ② <b>لا تمسح المحادثة</b> — احفظ الأدلة.<br>
+        ③ <b>أخبر أهلك/معلمك فورًا</b> — أنت الضحية، مش المتسبب.<br>
+        ④ بلّغ الشرطة أو خط الدعم.
+      </div>
+
+      <div class="callout">
+        لا تستحي — كل اللي يتعرضوا لده محتاجين مساعدة، مش عقاب.
+      </div>
+    </section>
+
+    <section class="page" id="ch7" data-title="7. الأجهزة والشبكات">
+      <h2 class="page-title">💻 الأجهزة والشبكات</h2>
+      <p class="page-sub">حماية جهازك وإنترنتك</p>
+
+      <div class="card">
+        <h3>🔄 التحديثات</h3>
+        <ul>
+          <li>فعّل التحديث التلقائي للموبايل والكمبيوتر.</li>
+          <li>التحديث بيسد الثغرات — ما تأجّلهوش.</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3>🛡️ برامج الحماية</h3>
+        <ul>
+          <li>كفاية الحماية الافتراضية (Windows Defender / حماية الجهاز).</li>
+          <li>ما تنزّلش برامج من مواقع غريبة.</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3>📶 شبكات Wi-Fi</h3>
+        <table>
+          <tr><th>آمن ✅</th><th>غير آمن ❌</th></tr>
+          <tr><td class="ok">شبكة منزلية بكلمة مرور قوية</td><td class="no">Wi-Fi عام بدون كلمة مرور</td></tr>
+          <tr><td class="ok">VPN موثوق عند الضرورة</td><td class="no">شبكات مفتوحة "Free WiFi"</td></tr>
+          <tr><td class="ok">تغيير كلمة مرور الراوتر</td><td class="no">ترك كلمة المرور الافتراضية</td></tr>
+        </table>
+      </div>
+
+      <div class="card">
+        <h3>💾 النسخ الاحتياطي</h3>
+        <ul>
+          <li>احتفظ بنسخة من ملفاتك المهمة (صور، مشاريع، واجبات).</li>
+          <li><b>الموبايل يضيع أو يتعطل</b> — لو مفيش نسخة، تروح كل حاجة.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="page" id="ch8" data-title="8. لو حصل اختراق">
+      <h2 class="page-title">🆘 لو حصل اختراق؟</h2>
+      <p class="page-sub">7 خطوات فورية</p>
+
+      <div class="card">
+        <h3>⚡ الخطوات</h3>
+        <ol>
+          <li><b>اقفل الجهاز / افصله عن الإنترنت.</b></li>
+          <li><b>غيّر كلمات المرور</b> من جهاز تاني آمن.</li>
+          <li><b>لو حساب بنكي أو محفظة</b> — أوقف البطاقة.</li>
+          <li><b>أبلغ شخصًا كبيرًا:</b> أهلك، معلمك، المرشد، مسؤول الـ IT.</li>
+          <li><b>احفظ الأدلة:</b> لقطات شاشة، رسائل.</li>
+          <li><b>افحص الجهاز</b> ببرنامج حماية موثوق.</li>
+          <li><b>راقب حساباتك</b> في الأيام التالية.</li>
+        </ol>
+      </div>
+
+      <div class="callout">
+        <span class="big">💬 مهم</span>
+        ما تخافش من العقوبة. الإبلاغ المبكر بيقلل الضرر. سكوتك بيفيد المخترق.
+      </div>
+
+      <div class="card">
+        <h3>📢 قنوات الإبلاغ</h3>
+        <table>
+          <tr><th>الحادث</th><th>الجهة</th></tr>
+          <tr><td>رسالة تصيد</td><td>المعلم / مسؤول الـ IT</td></tr>
+          <tr><td>حساب مخترق</td><td>مسؤول الـ IT + ولي الأمر</td></tr>
+          <tr><td>تنمر / تهديد</td><td>المرشد الطلابي + الإدارة</td></tr>
+          <tr><td>ابتزاز / تهديد بصور</td><td>ولي
