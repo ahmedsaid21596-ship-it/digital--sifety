@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1B3A5C"/>
+      <stop offset="1" stop-color="#2c5a8a"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="90" fill="url(#bg)"/>
+  <!-- الدرع الأبيض -->
+  <path d="M256 70 L420 130 L420 285 C420 385 350 448 256 482 C162 448 92 385 92 285 L92 130 Z"
+        fill="#ffffff"/>
+  <!-- الدرع الداخلي الأزرق -->
+  <path d="M256 105 L390 155 L390 285 C390 368 330 418 256 445 C182 418 122 368 122 285 L122 155 Z"
+        fill="#1B3A5C"/>
+  <!-- القفل -->
+  <rect x="216" y="255" width="80" height="62" rx="10" fill="#ffffff"/>
+  <path d="M232 255 L232 228 C232 205 245 195 256 195 C267 195 280 205 280 228 L280 255"
+        stroke="#ffffff" stroke-width="14" fill="none" stroke-linecap="round"/>
+  <circle cx="256" cy="286" r="9" fill="#1B3A5C"/>
+  <rect x="252" y="286" width="8" height="18" fill="#1B3A5C"/>
+</svg>
