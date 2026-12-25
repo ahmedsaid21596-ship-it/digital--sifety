@@ -1,0 +1,21 @@
+{
+  "name": "دليل الأمان الرقمي للطلاب",
+  "short_name": "أمان رقمي",
+  "description": "دليل تفاعلي لحماية الطلاب على الإنترنت",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#1B3A5C",
+  "theme_color": "#1B3A5C",
+  "dir": "rtl",
+  "lang": "ar",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
